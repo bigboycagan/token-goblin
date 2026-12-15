@@ -1,0 +1,37 @@
+🪙 TokenGoblin · Hoard Ledger
+Source: ~355 tokens (estimate), 9 ledger items.
+
+## Constraints & security (keep verbatim or near-verbatim)
+- L6: Constraint: we must not retry POST /v1/charges automatically, it can double-charge customers.
+- L7: Retries only for idempotent GET requests, max 3 attempts with exponential backoff.
+- L8: Also never log the full card number; mask it to the last 4 digits.
+
+## Decisions
+- L5: Sounds good, we decided to go with a shared AsyncClient with max_connections=100.
+
+## Open questions / TODOs / blockers
+- L2: Can you share the error?
+- L2: Also what's the p95 latency?
+- L9: Open question: should the timeout be 10s or 15s?
+- L9: I need to confirm the SLA with the payments team.
+- L10: TODO: update the runbook at docs/runbooks/payments.md after the change.
+
+## Errors & failures
+- (none found)
+
+## Exact values (must appear unchanged in the summary)
+- identifier: `FastAPI`
+- version: `3.11`
+- version: `0.110`
+- inline_code: `TimeoutError: upstream payments-api exceeded 30s`
+- number: `4.2s`
+- identifier: `AsyncClient`
+- identifier: `max_connections`
+- path: `/v1/charges`
+- number: `3`
+- number: `4`
+- number: `10s`
+- number: `15s`
+- path: `docs/runbooks/payments.md`
+- path: `services/checkout/payments_client.py`
+- path: `tests/test_payments_client.py`

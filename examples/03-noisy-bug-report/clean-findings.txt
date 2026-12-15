@@ -1,0 +1,26 @@
+🪙 TokenGoblin · Context Cleaner
+Input: ~713 tokens (estimate). Recoverable: ~384 safely, up to ~384 after review. Conflicts: 0.
+
+[SAFE] log_spam (lines 7, 18) ~356 tokens
+   “2026-12-14 02:00:01,120 WARN importer: row 1001 skipped: missing field "custome…”
+   → 12 near-identical lines: keep the first and last, note the count.
+
+[SAFE] filler (line 25) ~8 tokens
+   “Thank you so much in advance!”
+   → Remove; it adds no instruction.
+
+[SAFE] filler (line 25) ~7 tokens
+   “I hope this makes sense.”
+   → Remove; it adds no instruction.
+
+[SAFE] filler (line 1) ~6 tokens
+   “I would like you to”
+   → Remove; it adds no instruction.
+
+[SAFE] filler (line 1) ~4 tokens
+   “Please note that”
+   → Remove; it adds no instruction.
+
+[SAFE] filler (line 23) ~3 tokens
+   “In order to”
+   → Replace with “to”

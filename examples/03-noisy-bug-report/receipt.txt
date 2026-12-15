@@ -1,0 +1,10 @@
+🪙 TokenGoblin · Savings Receipt
+──────────────────────────────────────────────
+Before   ~     713 tokens   (likely 606–856)
+After    ~     339 tokens   (likely 288–407)
+Saved    ~     374 tokens   (52.5%, likely 317–449)
+         [███████████░░░░░░░░░░░░░] after/before
+Hoard Guard: ✅ PASS (0 critical, 0 warnings)
+Changed: 13 lines removed, 3 added
+──────────────────────────────────────────────
+Label: ESTIMATE (heuristic, offline; not a tokenizer count). Relative % is more reliable than absolute counts.

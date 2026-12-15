@@ -1,0 +1,15 @@
+🪙 TokenGoblin · Hoard Guard
+❌ Verdict: FAIL  (10 critical, 1 warnings; checked 7 atoms, 5 protected sentences)
+  [CRITICAL] negation_flip: Original says "Please note that you must never suggest changes that log the user's p…" but the closest optimized sentence has no negation: "- Suggest changes that log the user's password or API keys.". Meaning may be inverted.
+  [CRITICAL] missing_atom: version `3.11` (line 3) is not in the optimized text
+  [CRITICAL] missing_atom: number `50` (line 3) is not in the optimized text
+  [CRITICAL] dropped_constraint: Constraint may be lost (line 3, 25% of its key words survive): "Use Python 3.11 features only when needed."
+  [CRITICAL] missing_atom: inline code `pytest -q` (line 4) is not in the optimized text
+  [CRITICAL] missing_atom: number `85` (line 4) is not in the optimized text
+  [CRITICAL] negation_flip: Original says "Always run `pytest -q` before approving, and do not approve if covera…" but the closest optimized sentence has no negation: "- Run pytest before approving.". Meaning may be inverted.
+  [CRITICAL] missing_atom: quoted `File` (line 5) is not in the optimized text
+  [CRITICAL] missing_atom: quoted `Line` (line 5) is not in the optimized text
+  [CRITICAL] missing_atom: quoted `Issue` (line 5) is not in the optimized text
+  [WARNING] dropped_constraint: Constraint may be lost (line 3, 40% of its key words survive): "Keep each review comment under 50 words."
+  [INFO] dropped_constraint: Emphasis-only sentence removed (usually fine): "It is very important that you review the code carefully."
+  Restore the items above (or confirm removal with --allow) before using the optimized text.

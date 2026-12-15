@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: ubuntu-22.04
+            python: "3.8"
+          - os: macos-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run tests
+        working-directory: tests
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -m unittest discover -v
+      - name: Smoke-test the CLI
+        run: |
+          python skills/token-goblin/scripts/goblin.py version
+          python skills/token-goblin/scripts/goblin.py estimate --text "Hello, world!"
+          python skills/token-goblin/scripts/goblin.py guard examples/05-caught-by-the-guard/original.md examples/05-caught-by-the-guard/good-rewrite.md

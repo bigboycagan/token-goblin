@@ -1,0 +1,21 @@
+{
+  "name": "token-goblin",
+  "owner": {
+    "name": "bigboycagan"
+  },
+  "metadata": {
+    "description": "TokenGoblin: save tokens without losing meaning. Prompt optimizer, context cleaner, duplicate and conflict detector, token estimator, savings report and code-context map, all guarded by a safety check.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "token-goblin",
+      "description": "Optimize prompts, clean context, summarize safely, estimate tokens and pick minimal code context. Every optimization is verified so constraints and exact values are never silently dropped.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/token-goblin"
+      ]
+    }
+  ]
+}

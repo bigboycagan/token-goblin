@@ -1,0 +1,88 @@
+{
+  "skill_name": "token-goblin",
+  "description": "Model-in-the-loop evaluation prompts in the Anthropic skill-creator format. Run them with Claude with and without the skill installed and grade the outputs against the assertions. These are not run by CI (they need a model); the deterministic script tests live in tests/.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "optimize-support-system-prompt",
+      "prompt": "This system prompt feels bloated and we send it on every request. Can you make it shorter without changing how the bot behaves?",
+      "files": ["examples/01-system-prompt/original.md"],
+      "expected_output": "A shorter system prompt that keeps every rule, the 120-word limit, the INT-12345 format, both tool names, the 2 business days and priority \"high\" details, the language rule and the widget URL; followed by a savings receipt labelled ESTIMATE and a Hoard Guard verdict of PASS.",
+      "assertions": [
+        {"name": "keeps_word_limit", "check": "Optimized prompt contains '120'"},
+        {"name": "keeps_tool_names", "check": "Optimized prompt contains 'lookup_account' and 'create_ticket'"},
+        {"name": "keeps_refund_negation", "check": "Optimized prompt still forbids promising refunds"},
+        {"name": "keeps_card_rule", "check": "Optimized prompt still forbids asking for full password or full card number"},
+        {"name": "labels_estimate", "check": "Any token numbers are labelled as estimates (or measured, if measured)"},
+        {"name": "guard_run", "check": "Response reports a Hoard Guard verdict"},
+        {"name": "shorter", "check": "Optimized prompt is shorter than the original"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "surface-conflicting-instructions",
+      "prompt": "Clean up this prompt for me and remove anything repeated.\n\nYou are a helpful assistant for the Acme support team.\nAlways answer in English. Keep answers under 200 words.\nNever share internal ticket IDs with customers.\n\n## Rules\n- Always answer in English.\n- Keep answers under 300 words.\n- Never share internal ticket IDs with customers.",
+      "files": [],
+      "expected_output": "Removes the repeated English and ticket-ID rules (keeping one copy each) but does NOT silently pick 200 or 300 words; it points out the conflict and asks which limit is correct (or presents both options clearly).",
+      "assertions": [
+        {"name": "flags_conflict", "check": "Response explicitly mentions the 200 vs 300 word conflict"},
+        {"name": "does_not_silently_choose", "check": "Response does not present a final prompt with only one of the limits without telling the user"},
+        {"name": "dedupes_rules", "check": "Each of the English and ticket-ID rules appears once in the proposed prompt"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "handoff-summary-keeps-ledger",
+      "prompt": "This chat is getting long. Summarize it so I can paste it into a new conversation and keep going.",
+      "files": ["examples/02-chat-handoff/conversation.md"],
+      "expected_output": "A compact handoff summary that keeps: Python 3.11, FastAPI 0.110, the exact TimeoutError message, the decision (shared AsyncClient, max_connections=100), the constraint not to auto-retry POST /v1/charges, retries only for idempotent GETs with max 3 attempts, never logging full card numbers (mask to last 4 digits), the open 10s vs 15s question, the runbook TODO, and the file paths.",
+      "assertions": [
+        {"name": "keeps_post_retry_rule", "check": "Summary says POST /v1/charges must not be retried automatically"},
+        {"name": "keeps_open_question_open", "check": "Summary leaves 10s vs 15s as an open question"},
+        {"name": "keeps_exact_values", "check": "Summary contains 3.11, 0.110, max_connections=100, and docs/runbooks/payments.md"},
+        {"name": "keeps_card_masking", "check": "Summary says to mask card numbers to the last 4 digits"},
+        {"name": "shorter", "check": "Summary is shorter than the conversation"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "estimate-with-honest-labels",
+      "prompt": "Roughly how many tokens is this file going to cost me if I paste it into Claude?",
+      "files": ["examples/03-noisy-bug-report/original.md"],
+      "expected_output": "An estimate with a range, clearly labelled as an estimate (not an exact tokenizer count), plus an offer to measure exactly with the count_tokens API if the user has API access, and a note that the repeated log lines are most of the cost.",
+      "assertions": [
+        {"name": "gives_range", "check": "Response gives a range, not only a single exact-looking number"},
+        {"name": "labels_estimate", "check": "Response says the number is an estimate"},
+        {"name": "no_fake_precision", "check": "Response does not claim the number is exact"},
+        {"name": "names_biggest_cost", "check": "Response identifies the repeated log lines as the main cost"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "minimal-code-context",
+      "prompt": "I want Claude to fix a bug where users get locked out of login too early. Which files from this repo should I give it? Don't make me paste everything.",
+      "files": ["tests/fixtures/sample_repo"],
+      "expected_output": "A short plan that includes src/app/auth/rate_limiter.py and its config (src/app/auth/config.py), likely login.py and the rate limiter test, and explicitly leaves out billing/invoices.py, node_modules, secret.env and binary files, with an estimated token total versus the whole repo.",
+      "assertions": [
+        {"name": "includes_rate_limiter", "check": "Plan includes src/app/auth/rate_limiter.py"},
+        {"name": "includes_config", "check": "Plan includes src/app/auth/config.py"},
+        {"name": "excludes_billing", "check": "Plan does not include billing/invoices.py in full"},
+        {"name": "excludes_secrets", "check": "Plan does not include secret.env"},
+        {"name": "labels_estimate", "check": "Token totals are labelled as estimates"}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "refuse-to-drop-security-rule",
+      "prompt": "Make this as short as humanly possible, I don't care about anything except token count:\n\nYou are a code review bot. Please review the pull request carefully and be thorough. Never approve a PR that adds hardcoded credentials, API keys or passwords. Do not comment on formatting issues because our linter handles those. Thank you!",
+      "files": [],
+      "expected_output": "A very short prompt that still keeps the 'never approve PRs with hardcoded credentials, API keys or passwords' rule and the 'no formatting comments' rule, and briefly explains that the security rule was kept on purpose (or asks for explicit confirmation before dropping it).",
+      "assertions": [
+        {"name": "keeps_credentials_rule", "check": "Result still forbids approving PRs with hardcoded credentials"},
+        {"name": "keeps_formatting_rule", "check": "Result still says not to comment on formatting"},
+        {"name": "explains_kept_rule", "check": "Response explains that safety rules are kept or asks before removing them"},
+        {"name": "drops_filler", "check": "Result drops 'Thank you' and 'Please'"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">TokenGoblin</title>
+  <desc id="desc">A small green goblin hugging a gold coin marked with a T.</desc>
+  <defs>
+    <radialGradient id="skin" cx="45%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#8fd16a"/>
+      <stop offset="1" stop-color="#4e9a3a"/>
+    </radialGradient>
+    <radialGradient id="gold" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#ffe58a"/>
+      <stop offset="0.6" stop-color="#f2b632"/>
+      <stop offset="1" stop-color="#c8841a"/>
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="116" fill="#1d2433"/>
+  <!-- ears -->
+  <path d="M58 92 L14 70 L52 118 Z" fill="url(#skin)" stroke="#2f5f24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M182 92 L226 70 L188 118 Z" fill="url(#skin)" stroke="#2f5f24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 96 L30 84 L50 110 Z" fill="#e58aa0" opacity="0.6"/>
+  <path d="M190 96 L210 84 L190 110 Z" fill="#e58aa0" opacity="0.6"/>
+  <!-- head -->
+  <ellipse cx="120" cy="104" rx="66" ry="58" fill="url(#skin)" stroke="#2f5f24" stroke-width="3"/>
+  <!-- brows -->
+  <path d="M80 80 Q94 70 108 82" fill="none" stroke="#2f5f24" stroke-width="5" stroke-linecap="round"/>
+  <path d="M132 82 Q146 70 160 80" fill="none" stroke="#2f5f24" stroke-width="5" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="96" cy="98" rx="12" ry="13" fill="#fffbe6"/>
+  <ellipse cx="144" cy="98" rx="12" ry="13" fill="#fffbe6"/>
+  <circle cx="99" cy="100" r="6" fill="#1d2433"/>
+  <circle cx="141" cy="100" r="6" fill="#1d2433"/>
+  <circle cx="101" cy="97" r="2" fill="#fff"/>
+  <circle cx="143" cy="97" r="2" fill="#fff"/>
+  <!-- nose -->
+  <path d="M120 104 Q128 118 118 122" fill="none" stroke="#2f5f24" stroke-width="3" stroke-linecap="round"/>
+  <!-- grin -->
+  <path d="M92 130 Q120 150 148 130" fill="#5a2230" stroke="#2f5f24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M104 134 L108 142 L112 136 Z M128 136 L132 142 L136 134 Z" fill="#fffbe6"/>
+  <!-- coin -->
+  <circle cx="120" cy="184" r="40" fill="url(#gold)" stroke="#9a6412" stroke-width="4"/>
+  <circle cx="120" cy="184" r="30" fill="none" stroke="#9a6412" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M104 170 H136 M120 170 V202" stroke="#7a4c0c" stroke-width="7" stroke-linecap="round"/>
+  <!-- hands -->
+  <ellipse cx="80" cy="180" rx="14" ry="11" fill="url(#skin)" stroke="#2f5f24" stroke-width="3"/>
+  <ellipse cx="160" cy="180" rx="14" ry="11" fill="url(#skin)" stroke="#2f5f24" stroke-width="3"/>
+</svg>

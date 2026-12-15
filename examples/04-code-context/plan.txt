@@ -1,0 +1,23 @@
+🪙 TokenGoblin · Treasure Map
+Task: Fix the login rate limiter: users are locked out too early
+Keywords: login, rate, limiter, user, lock, early
+Scanned 10 files. Plan uses ~794 of 1,500 budget tokens; whole repo would be ~8,896 (estimate).
+
+## Include in FULL
+- src/app/auth/rate_limiter.py  ~330 tok  [defines~limiter; defines~login; defines~rate; defines~user; imported by src/app/auth/login.py; path~limiter]
+- src/app/auth/login.py  ~178 tok  [defines~limiter; defines~login; defines~rate; defines~user; path~login]
+- src/app/auth/config.py  ~47 tok  [defines~login; imported by src/app/auth/rate_limiter.py]
+- tests/test_rate_limiter.py  ~112 tok  [defines~limiter; defines~login; defines~rate; path~limiter; path~rate]
+- web/login_view.js  ~46 tok  [defines~login; path~login]
+- src/app/auth/passwords.py  ~81 tok  [imported by src/app/auth/login.py]
+
+## Include as OUTLINE (signatures only)
+- (none)
+
+## MENTION by path (ask before loading)
+- src/app/billing/invoices.py  ~8,020 tok  [weak match]
+- web/app.js  ~46 tok  [weak match]
+
+Skipped automatically: 1 ignored dir, 2 ignored pattern, 1 binary
+
+This ranking is keyword-based. Check that nothing essential is missing before sending.

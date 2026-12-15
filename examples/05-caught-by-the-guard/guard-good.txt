@@ -1,0 +1,4 @@
+🪙 TokenGoblin · Hoard Guard
+✅ Verdict: PASS  (0 critical, 0 warnings; checked 7 atoms, 5 protected sentences)
+  [INFO] dropped_constraint: Emphasis-only sentence removed (usually fine): "It is very important that you review the code carefully."
+  The hoard is intact: no protected item detected as lost.
