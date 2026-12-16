@@ -162,10 +162,12 @@ def _scan(root: str, include_tests: bool) -> Tuple[List[Dict], Dict[str, int]]:
                "lockfile": 0, "minified": 0}
     for dirpath, dirnames, filenames in os.walk(root):
         rel_dir = os.path.relpath(dirpath, root)
-        rel_dir = "" if rel_dir == "." else rel_dir
+        # Always use "/" separators so ignore patterns and test detection
+        # behave the same on Windows.
+        rel_dir = "" if rel_dir == "." else rel_dir.replace(os.sep, "/")
         keep = []
         for d in dirnames:
-            rel = os.path.join(rel_dir, d) if rel_dir else d
+            rel = rel_dir + "/" + d if rel_dir else d
             if d in IGNORED_DIRS or (d.startswith(".") and d not in {".github", ".claude"}):
                 skipped["ignored_dir"] += 1
             elif _ignored(rel, True, patterns):
@@ -174,7 +176,7 @@ def _scan(root: str, include_tests: bool) -> Tuple[List[Dict], Dict[str, int]]:
                 keep.append(d)
         dirnames[:] = sorted(keep)
         for fname in sorted(filenames):
-            rel = os.path.join(rel_dir, fname) if rel_dir else fname
+            rel = rel_dir + "/" + fname if rel_dir else fname
             full = os.path.join(dirpath, fname)
             ext = os.path.splitext(fname)[1].lower()
             if fname in IGNORED_FILES:
@@ -203,7 +205,7 @@ def _scan(root: str, include_tests: bool) -> Tuple[List[Dict], Dict[str, int]]:
                 skipped["minified"] += 1
                 continue
             is_test = bool(re.search(r"(^|/)(tests?|__tests__|spec)(/|$)|(_test|\.test|\.spec|_spec)\.\w+$|(^|/)test_\w+\.\w+$", rel))
-            files.append({"path": rel.replace(os.sep, "/"), "ext": ext, "text": text,
+            files.append({"path": rel, "ext": ext, "text": text,
                           "is_test": is_test, "bytes": size})
     return files, skipped
 
@@ -214,6 +216,7 @@ def _resolve_import(spec: str, from_path: str, paths: Dict[str, Dict]) -> Option
     if spec.startswith("."):
         if "/" in spec:   # JS-style relative import
             rel = os.path.normpath(os.path.join(base_dir, spec)).replace(os.sep, "/")
+            rel = "" if rel == "." else rel
         else:             # Python relative import: .module / ..pkg.module
             dots = len(spec) - len(spec.lstrip("."))
             up = base_dir
